@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love - Maruf</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Noto+Serif+Bengali:wght@400;700&display=swap');
+
+        :root {
+            --bg-color: #1a0b10;
+            --envelope-color: #ff6b6b;
+            --envelope-inside: #ff8e8e;
+            --paper-color: #fff0f5;
+            --heart-color: #ff2e63;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #4a1c25 0%, #1a0b10 100%);
+            overflow: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+        }
+
+        .glow-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 107, 107, 0.15), transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            width: 320px;
+            height: 250px;
+            z-index: 10;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--envelope-color);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: transform 0.5s ease;
+        }
+
+        .container:hover .envelope { transform: translateY(-5px); }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: var(--envelope-color);
+            clip-path: polygon(0 0, 50% 50%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.6s 0.2s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+            z-index: 5;
+        }
+
+        .pocket {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #ff5252;
+            clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+            z-index: 4;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .inside-bg {
+            position: absolute;
+            width: 100%; height: 100%;
+            background-color: var(--envelope-inside);
+            z-index: 1;
+        }
+
+        .envelope-text {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            z-index: 6;
+            font-family: 'Dancing Script', cursive;
+            transition: opacity 0.5s;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .envelope-text h2 { font-size: 1.4rem; margin-bottom: 5px; }
+        .envelope-text p { font-size: 0.9rem; opacity: 0.8; animation: pulse 1.5s infinite; }
+
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 95%;
+            background: var(--paper-color);
+            border-radius: 5px;
+            z-index: 2;
+            transition: bottom 0.8s 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.8s 0.6s;
+            padding: 20px;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .letter-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s 1.2s, transform 0.5s 1.2s;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .letter h2 {
+            color: #d63031;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .letter p {
+            color: #2d3436;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .signature {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #d63031;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+        }
+
+        .container.open .flap { transform: rotateX(180deg); z-index: 0; }
+        .container.open .letter { bottom: 80px; height: 400px; z-index: 10; }
+        .container.open .letter-content { opacity: 1; transform: translateY(0); }
+        .container.open .envelope-text { opacity: 0; }
+
+        .particle, .petal {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            font-size: 20px;
+        }
+
+        .petal { animation: fallDown linear forwards; font-size: 18px; }
+
+        @keyframes pulse {
+            0%,100%{transform:scale(1);opacity:0.8;}
+            50%{transform:scale(1.1);opacity:1;}
+        }
+
+        @keyframes floatUp {
+            0%{transform:translateY(0) scale(0.5);opacity:0;}
+            20%{opacity:1;}
+            100%{transform:translateY(-100vh) scale(1.2);opacity:0;}
+        }
+
+        @keyframes fallDown {
+            0%{transform:translateY(-10vh) rotate(0deg);opacity:1;}
+            100%{transform:translateY(100vh) rotate(360deg);opacity:0;}
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="glow-overlay"></div>
+
+<div class="container" id="envelope" onclick="openLetter()">
+    <div class="envelope">
+        <div class="inside-bg"></div>
+
+        <div class="letter">
+            <div class="letter-content">
+                <h2>আমার প্রিয়তমা 💖</h2>
+
+                <p>
+                যেদিন প্রথম তোমাকে দেখেছিলাম,
+                সেদিন থেকেই আমার হৃদয় তোমার হয়ে গেছে।
+                তোমার হাসি আমার সকাল,
+                তোমার কণ্ঠ আমার শান্তি,
+                আর তোমার ভালোবাসা আমার পৃথিবী।
+                </p>
+
+                <p>
+                তোমার সাথে কাটানো প্রতিটা মুহূর্ত
+                আমার জীবনের সবচেয়ে সুন্দর অধ্যায়।
+                তুমি আমার স্বপ্ন,
+                তুমি আমার ভবিষ্যৎ,
+                তুমি আমার চিরদিনের ভালোবাসা।
+                </p>
+
+                <p>
+                এই ভালোবাসা দিবসে আমি শুধু একটা কথা বলতে চাই —
+                যতদিন বেঁচে থাকবো,
+                শুধু তোমাকেই ভালোবাসবো।
+                </p>
+
+                <p>
+                শুভ ভালোবাসা দিবস আমার জান ❤️
+                </p>
+
+                <div class="signature">
+                    ইতি তোমার একমাত্র জামাই <br>
+                    মারুফ ❤️
+                </div>
+            </div>
+        </div>
+
+        <div class="pocket"></div>
+        <div class="flap"></div>
+
+        <div class="envelope-text">
+            <h2>Heppy Valentine Day My Love ❤️</h2>
+            <p>Tap To Open</p>
+        </div>
+    </div>
+</div>
+
+<script>
+let isOpen=false;
+const container=document.getElementById('envelope');
+
+function openLetter(){
+    if(isOpen) return;
+    isOpen=true;
+    container.classList.add('open');
+    setInterval(createHeart,300);
+    setInterval(createPetal,400);
+}
+
+function createHeart(){
+    const heart=document.createElement('div');
+    heart.classList.add('particle');
+    heart.innerHTML='❤️';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.bottom='-20px';
+    heart.style.fontSize=Math.random()*20+10+'px';
+    heart.style.animationDuration=(Math.random()*3+4)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+
+function createPetal(){
+    const petal=document.createElement('div');
+    petal.classList.add('petal');
+    const flowers=['🌹','🌸','🏵️'];
+    petal.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+    petal.style.left=Math.random()*100+'vw';
+    petal.style.top='-50px';
+    petal.style.animationDuration=(Math.random()*3+3)+'s';
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),6000);
+}
+</script>
+
+</body>
+</html>
